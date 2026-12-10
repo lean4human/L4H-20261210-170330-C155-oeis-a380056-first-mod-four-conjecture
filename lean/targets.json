@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-170330-C155-oeis-a380056-first-mod-four-conjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n$ be the integer sequence OEIS A380056 with exponential generating function\n$$A(x)=\\sum_{n\\ge 1}a_n\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$\nPaul D. Hanna conjectured that\n$$a_n\\equiv 1\\pmod{4}\\qquad(n\\ge 1).$$",
+          "title": "Hanna’s modulo four conjecture for the positive-index terms of OEIS A380056",
+          "value": "The conjecture relates reduction of an exponential generating function in the integral Hurwitz ring to a uniform congruence for all positive-index terms."
+        },
+        "zh": {
+          "statement": "设 $a_n$ 为 OEIS A380056 的整数数列，其指数生成函数为\n$$A(x)=\\sum_{n\\ge 1}a_n\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$\nPaul D. Hanna 提出如下猜想。\n$$a_n\\equiv 1\\pmod{4}\\qquad(n\\ge 1).$$",
+          "title": "Hanna 关于 OEIS A380056 正下标项的模 4 同余猜想",
+          "value": "该猜想将指数生成函数在整系数 Hurwitz 环中按模 4 约化，与所有正下标项的统一同余规律联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A380056, COMMENTS, first conjecture. “Conjecture: a(n) == 1 (mod 4) for n >= 1.” FORMULA (1) gives the exponential generating function. AUTHOR dates the entry to 28 January 2025.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A380056. Lien-Hung Su proves it at every positive index in Section 8, p. 6 of Shifted Gauss Congruences and Euler–Witt Integrality (Zenodo v1, 2026).",
+        "revision": "e04eba99cd61f1cca1ed55f0ae38fc9f9f711d41",
+        "sha256": "04205243897479248f693c5c55c37386ce2f75e4a03243875023c6fb49d811d0"
+      },
+      "state": "preparing",
+      "target_digest": "90827c5041bbcbd61bc9a363bf02b17d77d3a6e8dc42a239cdfc266e367a2794"
+    }
+  }
 }
