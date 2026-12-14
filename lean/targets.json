@@ -24,6 +24,30 @@
           "value": "该猜想将指数生成函数在整系数 Hurwitz 环中按模 4 约化，与所有正下标项的统一同余规律联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "下标 0 给出初值。下标 1 的卷积仅有 j=0 项，得 a(1)=1。偶数与奇数下标的卷积末项分别取到 a(0) 与 a(1)。",
+        "correspondence": {
+          "conclusion": "Lean 在所有 n≥1 上断言 Int.ModEq 4 (a n) 1，即 4 整除 a(n)−1。",
+          "correspondence": "从原生成函数乘以 cos(2x) 得到逐项卷积。反向用零下标条件及正下标方程恢复乘积恒等式的全部 Hurwitz 系数，再用 cos(2x) 的常数项 1 恢复唯一的商。",
+          "definitions": "数列值是指数生成函数的 Hurwitz 系数，常数项补为 a(0)=0。cos(2x) 的第 2j 项系数为 (−4)^j，第 2j+1 项系数为 0。",
+          "hypotheses": "对任意自然数下标的整数数列，假设 a(0)=0，并要求每个 n≥1 的二项式卷积等于 eˣ−1 的相应系数 1。",
+          "reviewer": "site-review-rRVRD4qVyailYnlJLm5nzWK73dAhHlKzeFzGYYXHgaA",
+          "scope": "目标和解答引文均限定于 OEIS COMMENTS 的第一条猜想，覆盖每个正整数下标。",
+          "source_statement": "OEIS A380056 的 FORMULA (1) 定义指数生成函数为 (eˣ−1)/cos(2x)，COMMENTS 第一条猜想断言每个正下标项均模 4 同余于 1。"
+        },
+        "dependencies": "等价对应使用 Hurwitz 乘积的二项式卷积与单位常数项的可逆性。Lean 文件导入 Mathlib，使用 BigOperators 写出有限和。",
+        "domains": "下标 n 和求和指标 j 属于自然数。二项式系数在乘法前转为整数，(−4)^j、数列值及卷积和均在整数中计算。",
+        "evidence": {
+          "audit_sha256": "d128524e5baf31396026e959528bcc55947677c41a19fad95ac669861e036c00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a0992a7443b1fccc8ad53fdd75065803aa601c28bd04ceaec95049cf72803bc"
+        },
+        "nonvacuity": "每个正下标方程中的 j=0 项系数为 1，其余项都只涉及较早的自然数下标，因此从 a(0)=0 递推构造唯一整数数列。",
+        "preparer": "site-publication-4d0e6180a16fc7c8774815452184f329a97ff645",
+        "reviewer": "site-review-rRVRD4qVyailYnlJLm5nzWK73dAhHlKzeFzGYYXHgaA",
+        "source_sha256": "c8e5626eb127345ad851e75b06384f7383787ab9757d4d4c2c4a58fcf67af887",
+        "target_digest": "90827c5041bbcbd61bc9a363bf02b17d77d3a6e8dc42a239cdfc266e367a2794"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4d0e6180a16fc7c8774815452184f329a97ff645",
         "sha256": "c8e5626eb127345ad851e75b06384f7383787ab9757d4d4c2c4a58fcf67af887"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90827c5041bbcbd61bc9a363bf02b17d77d3a6e8dc42a239cdfc266e367a2794"
     }
   }
