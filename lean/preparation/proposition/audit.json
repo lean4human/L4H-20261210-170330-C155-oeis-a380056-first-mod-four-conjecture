@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS 的数列从下标 1 起。Lean 的自然数定义域也包含下标 0 以容纳原级数的常数项。",
+      "clause": "integer-sequence",
+      "conclusion": "该函数量词给最终模 4 同余式中的 a(n) 指定了整数值域，并把同一个 a 贯穿前件与结论。",
+      "definitions": "FORMULA (1) 定义 a(n) 为指数生成函数中 x^n/n! 的系数。Lean 把这些 Hurwitz 系数直接表示为整数值函数。",
+      "dependencies": "指数生成函数以 Hurwitz 系数理解。由 cos(2x) 的常数项为 1，原商的系数能够在整数中递推得到。",
+      "hypotheses": "零下标条件与每个正下标的卷积恒等式共同限定候选函数，使其对应原生成函数。",
+      "nonvacuity": "从零下标逐层解整数系数方程可构造满足前件的函数，因而 OEIS 数列确有对应实例。",
+      "quantifiers": "Lean 对所有自然数到整数的函数 a 量化，再用后续两个条件刻画 OEIS 所定义的那条数列。",
+      "scope_and_credit": "指数生成函数来自 Paul D. Hanna 的 OEIS A380056 条目 FORMULA (1)，用于确定第一条猜想的数列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零下标给出初值。第一个同余断言位于 n=1，此时卷积已给出 a(1)=1。",
+      "clause": "constant-term",
+      "conclusion": "这一初值固定递推起点，使结论中的每个正下标项对应 FORMULA (1) 的系数。",
+      "definitions": "a(0) 是指数生成函数的常数项，eˣ−1 的常数项为 0，cos(2x) 的常数项为 1。",
+      "dependencies": "取 Hurwitz 乘积的零下标系数只需常数项相乘，此处得到 a(0)·1=0。",
+      "hypotheses": "Lean 把 a 0 = 0 列为独立前提，补齐只在 n≥1 上写出的系数方程。",
+      "nonvacuity": "初值 0 与原商在 x=0 的取值一致，此后每个正下标系数都可由整数递推确定。",
+      "quantifiers": "等式 a(0)=0 约束每一个被量化的候选数列在唯一的零下标处的值。",
+      "scope_and_credit": "该条件落实 Hanna 条目 FORMULA (1) 的常数项，并与 Su 第 8 节开头写明的初值相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "范围中的 2j≤n 保证自然数减法等于通常的非负差。n=1 只有 j=0，偶数 n 的最后一项取 a(0)。",
+      "clause": "coefficient-recurrence",
+      "conclusion": "这些方程保留了原乘积恒等式的全部正下标条件，并为最终模 4 同余提供精确前提。",
+      "definitions": "n.choose (2*j) 对应卷积的二项式系数。余弦的 k=2j 项贡献 (−4)^j，奇次项系数为零。",
+      "dependencies": "在 FORMULA (1) 两边乘以 cos(2x)，再按 Hurwitz 乘积规则比较系数。奇次余弦系数为零，有限和只保留偶次余弦系数。",
+      "hypotheses": "每一项是整数二项式系数、(−4)^j 与 a(n−2j) 的乘积，正下标卷积等于 eˣ−1 的对应系数 1。",
+      "nonvacuity": "j=0 项是 a(n)，其余项的下标严格小于 n，因此每个正下标的系数可唯一地解为整数。",
+      "quantifiers": "等式对每个自然数 n≥1 成立，有限和内 j 遍历 0 至 ⌊n/2⌋，包含两个端点。",
+      "scope_and_credit": "该递推刻画 Hanna 第一条猜想所用数列，正是 Su 第 8 节模 4 证明所用乘积恒等式的逐项写法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时等式直接给出 a(1)=1。模 4 全称断言从 n=1 起，下标 0 仍取初值 0。",
+      "clause": "positive-index-mod-four",
+      "conclusion": "卷积方程模 4 约化为 a(n)≡1，与 OEIS COMMENTS 第一条猜想的结论逐下标一致。",
+      "definitions": "Int.ModEq 4 (a n) 1 表示整数 a(n) 与 1 模 4 同余，等价于 4 整除 a(n)−1。",
+      "dependencies": "约化使用整系数 Hurwitz 环中的乘法单位元与逐系数模 4 约化，覆盖所有正下标。",
+      "hypotheses": "取同一正下标的卷积方程，其中 j=0 项等于 a(n)，每个 j≥1 的项因 (−4)^j 而能被 4 整除。",
+      "nonvacuity": "由三角递推构造的整数数列满足全部系数方程，因此同余适用于 FORMULA (1) 给出的实际系数。",
+      "quantifiers": "Lean 的结论涵盖每个自然数 n≥1，包含所有正奇数和正偶数下标。",
+      "scope_and_credit": "Paul D. Hanna 提出这条模 4 猜想，Lien-Hung Su 的书面证明位于 Zenodo v1 第 8 节第 6 页。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a0992a7443b1fccc8ad53fdd75065803aa601c28bd04ceaec95049cf72803bc",
+  "repository": "lean4human/L4H-20261210-170330-C155-oeis-a380056-first-mod-four-conjecture",
+  "reviewer_operation": "site-review-rRVRD4qVyailYnlJLm5nzWK73dAhHlKzeFzGYYXHgaA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 OEIS 快照的 COMMENTS 第一条逐字为“Conjecture: a(n) == 1 (mod 4) for n >= 1.”。FORMULA (1) 与 OFFSET 给出指数生成函数及正下标起点，AUTHOR 记载 Paul D. Hanna 与 2025 年 1 月 28 日。冻结稿件用初值和全部正下标的卷积等式等价刻画该级数，Lean 逐项保留其定义条件与模 4 结论。固定证明文本所载作者、题名和 DOI 与 OEIS LINKS 及登记吻合。Lien-Hung Su 在 DOI 10.5281/zenodo.23918621 的第 8 节第 6 页写道“Modulo 4, C = 1, hence an ≡ 1 (mod 4) for all positive n.”。余弦的常数项为 1，其余 Hurwitz 系数都是 4 的倍数，故约化后余弦为单位元，右端每个正下标系数都是 1。引文仅取第一条猜想的证明。",
+  "source_digest": "c8e5626eb127345ad851e75b06384f7383787ab9757d4d4c2c4a58fcf67af887",
+  "target_id": "proposition"
+}
