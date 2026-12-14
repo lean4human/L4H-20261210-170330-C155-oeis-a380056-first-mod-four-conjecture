@@ -31,8 +31,8 @@
         "locator": "OEIS A380056, COMMENTS, first conjecture. “Conjecture: a(n) == 1 (mod 4) for n >= 1.” FORMULA (1) gives the exponential generating function. AUTHOR dates the entry to 28 January 2025.",
         "path": "README.md",
         "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A380056. Lien-Hung Su proves it at every positive index in Section 8, p. 6 of Shifted Gauss Congruences and Euler–Witt Integrality (Zenodo v1, 2026).",
-        "revision": "ae95cafa9cb31806802e850709b9d6534671cd45",
-        "sha256": "439b455f81bcd8a0cd03a5a1b5cbd9d8d88e827a9e3630ab812d03c2ced2f222"
+        "revision": "4d0e6180a16fc7c8774815452184f329a97ff645",
+        "sha256": "c8e5626eb127345ad851e75b06384f7383787ab9757d4d4c2c4a58fcf67af887"
       },
       "state": "preparing",
       "target_digest": "90827c5041bbcbd61bc9a363bf02b17d77d3a6e8dc42a239cdfc266e367a2794"
